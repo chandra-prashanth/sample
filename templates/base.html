@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="{% static 'css/main.css' %}">
+        <title>{{ title }}</title>
+    </head>
+    <body>
+        <header>
+            <a class="nav-link" href="{% url 'posts_home' %}">Home</a>
+            
+            {% if request.user.is_authenticated %}
+                <a class="nav-link" href="{% url 'posts_about' %}">About</a>
+                <a class="nav-link" href="{% url 'posts_services' %}">Services</a>
+                <a class="nav-link" href="{% url 'create_post' %}">create post</a>
+                <a class="nav-link" href="{% url 'logout' %}">logout</a>
+            {% else %}
+                <a class="nav-link" href="{% url 'sign_up' %}">signup</a>
+                <a class="nav-link" href="{% url 'login' %}">Login</a>
+            {% endif %}
+                
+   
+        </header>
+        {% block content %}
+            
+        {% endblock content %}
+            
+
+        <script src="{% static 'js/index.js' %}">
+
+        </script>
+    </body>
+</html>
